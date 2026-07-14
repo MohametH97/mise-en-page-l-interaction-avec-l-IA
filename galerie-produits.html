@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Terre — Galerie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EDE6D9;
+    --card: #FFFDF8;
+    --text: #2B2620;
+    --text-soft: #6B6154;
+    --clay: #8B5E3C;
+    --glaze: #5B7065;
+    --line: rgba(43,38,32,0.12);
+    --shadow: rgba(43,38,32,0.18);
+    --transition-speed: 0.5s;
+  }
+
+  [data-theme="dark"] {
+    --bg: #1C1B19;
+    --card: #26241F;
+    --text: #EDE6D9;
+    --text-soft: #A79E8E;
+    --clay: #C98B5E;
+    --glaze: #7FA08F;
+    --line: rgba(237,230,217,0.1);
+    --shadow: rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Work Sans', sans-serif;
+    min-height: 100vh;
+    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 64px 24px 80px;
+  }
+
+  header {
+    width: 100%;
+    max-width: 920px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin: 0 0 10px;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.05;
+  }
+
+  .toggle {
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    width: 52px;
+    height: 30px;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--clay);
+    transition: transform var(--transition-speed) cubic-bezier(.65,0,.35,1), background var(--transition-speed);
+  }
+
+  [data-theme="dark"] .toggle::after {
+    transform: translateX(22px);
+    background: var(--glaze);
+  }
+
+  .gallery {
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  @media (max-width: 720px) {
+    .gallery { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; gap: 20px; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px 24px 24px;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise 0.7s ease forwards;
+    transition: transform 0.4s cubic-bezier(.2,.7,.3,1), box-shadow 0.4s ease, background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.2s; }
+  .card:nth-child(3) { animation-delay: 0.35s; }
+
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:hover {
+    transform: translateY(-6px) rotate(-0.6deg);
+    box-shadow: 0 18px 32px -12px var(--shadow);
+  }
+
+  .piece {
+    width: 100%;
+    height: 150px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .piece svg { width: auto; height: 100%; transition: transform 0.5s ease; }
+  .card:hover .piece svg { transform: rotate(4deg) scale(1.04); }
+
+  .num {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    margin: 6px 0 8px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-soft);
+    margin: 0 0 18px;
+  }
+
+  .price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+
+  .price span:first-child {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+  }
+
+  .price button {
+    background: none;
+    border: none;
+    color: var(--clay);
+    font-family: 'Work Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    letter-spacing: 0.02em;
+    transition: color 0.25s ease;
+  }
+
+  .price button:hover { color: var(--glaze); }
+
+  footer {
+    margin-top: 56px;
+    font-size: 12px;
+    color: var(--text-soft);
+    text-align: center;
+  }
+</style>
+</head>
+<body data-theme="light">
+
+  <header>
+    <div>
+      <p class="eyebrow">Atelier Terre — Collection printemps</p>
+      <h1>Faites la connaissance de nos pièces.</h1>
+    </div>
+    <button class="toggle" id="themeToggle" aria-label="Basculer le thème clair et sombre"></button>
+  </header>
+
+  <main class="gallery">
+
+    <article class="card">
+      <div class="piece">
+        <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 10 Q10 40 20 80 Q22 115 50 120 Q78 115 80 80 Q90 40 70 10 Z" fill="var(--clay)" opacity="0.85"/>
+        </svg>
+      </div>
+      <span class="num">01</span>
+      <h2>Vase Ondine</h2>
+      <p>Grès chamotté tourné à la main, glaçure mate couleur argile brûlée.</p>
+      <div class="price">
+        <span>68 €</span>
+        <button>Voir la pièce →</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="piece">
+        <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="95" rx="42" ry="22" fill="var(--glaze)" opacity="0.85"/>
+          <rect x="20" y="35" width="60" height="60" rx="30" fill="var(--glaze)" opacity="0.85"/>
+        </svg>
+      </div>
+      <span class="num">02</span>
+      <h2>Bol Marée</h2>
+      <p>Céramique émaillée effet sablé, teinte sauge inspirée des embruns.</p>
+      <div class="price">
+        <span>34 €</span>
+        <button>Voir la pièce →</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="piece">
+        <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <path d="M35 15 h30 v20 q20 15 15 55 q-5 25 -30 30 q-25 -5 -30 -30 q-5 -40 15 -55 Z" fill="var(--clay)" opacity="0.8"/>
+        </svg>
+      </div>
+      <span class="num">03</span>
+      <h2>Cruche Amphore</h2>
+      <p>Ligne haute inspirée des amphores antiques, anse pincée à la main.</p>
+      <div class="price">
+        <span>52 €</span>
+        <button>Voir la pièce →</button>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>Façonné à la main, à l'atelier — pièces uniques, légères variations d'une pièce à l'autre.</footer>
+
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const body = document.body;
+
+  toggle.addEventListener('click', function () {
+    const isDark = body.getAttribute('data-theme') === 'dark';
+    body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  });
+
+  // Respect system preference on load (session-only, no storage)
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    body.setAttribute('data-theme', 'dark');
+  }
+</script>
+
+</body>
+</html>
